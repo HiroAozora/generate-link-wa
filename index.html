@@ -48,6 +48,19 @@
           <label>Kolom Nomor (A=1, B=2...)</label>
           <input type="number" id="col-nomor" value="6" />
         </div>
+        <div class="input-group">
+          <label>Link Grup WhatsApp</label>
+          <input
+            type="text"
+            id="wa-link"
+            placeholder="https://chat.whatsapp.com/..."
+            value=""
+          />
+        </div>
+        <div class="input-group">
+          <label>Template Pesan ({nama} & {link})</label>
+          <textarea id="pesan-template" rows="3" style="resize: vertical;">Selamat malam kak {nama}, silahkan masuk ke grup yaa. Klik link-nya: {link}</textarea>
+        </div>
       </div>
 
       <div class="table-container" id="result-container" style="display: none">
@@ -86,12 +99,10 @@
           reader.readAsArrayBuffer(file);
         });
 
-      document
-        .getElementById("col-nama")
-        .addEventListener("input", processData);
-      document
-        .getElementById("col-nomor")
-        .addEventListener("input", processData);
+      document.getElementById("col-nama").addEventListener("input", processData);
+      document.getElementById("col-nomor").addEventListener("input", processData);
+      document.getElementById("wa-link").addEventListener("input", processData);
+      document.getElementById("pesan-template").addEventListener("input", processData);
 
       function formatPhone(phone) {
         if (!phone) return "";
@@ -107,7 +118,8 @@
         const container = document.getElementById("result-container");
         const idxNama = document.getElementById("col-nama").value - 1;
         const idxNomor = document.getElementById("col-nomor").value - 1;
-        const groupLink = "";
+        const groupLink = document.getElementById("wa-link").value;
+        const template = document.getElementById("pesan-template").value;
 
         tbody.innerHTML = "";
         container.style.display = "block";
@@ -120,7 +132,9 @@
           if (!nomorRaw) continue;
 
           const nomor = formatPhone(nomorRaw);
-          const pesan = `selamat malam kak ${nama}, silahkan masuk ke grup poster yaa. klik link nya yak ${groupLink}`;
+          
+          let pesan = template.replace(/{nama}/g, nama).replace(/{link}/g, groupLink);
+          
           const waLink = `https://wa.me/${nomor}?text=${encodeURIComponent(
             pesan
           )}`;
@@ -128,7 +142,7 @@
           const tr = `<tr>
                 <td>
                     <div style="font-weight:600">${nama}</div>
-                    <span class="status-badge">Peserta Lomba</span>
+                    <span class="status-badge">Peserta</span>
                 </td>
                 <td style="color:#636e72; font-family: monospace;">+${nomor}</td>
                 <td>

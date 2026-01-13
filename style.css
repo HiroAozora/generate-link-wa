@@ -103,16 +103,20 @@ input[type="file"] {
   text-transform: uppercase;
 }
 
-.input-group input {
+.input-group input,
+.input-group textarea {
   padding: 12px;
   border: 1px solid #dfe6e9;
   border-radius: 10px;
   font-family: inherit;
   outline: none;
   transition: 0.3s;
+  width: 100%; /* Ensure full width in their container */
+  box-sizing: border-box; /* Prevent padding from breaking layout */
 }
 
-.input-group input:focus {
+.input-group input:focus,
+.input-group textarea:focus {
   border-color: var(--wa-green);
   box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
 }
